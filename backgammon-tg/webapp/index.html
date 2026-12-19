@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1114">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <title>Длинные нарды — онлайн</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">LONG BACKGAMMON</span>
+        <h1>Длинные нарды</h1>
+      </div>
+      <span id="role-badge" class="badge hidden">Зритель</span>
+    </header>
+
+    <section class="game-card" aria-label="Игровое поле">
+      <div class="scorebar">
+        <div class="player player-white" id="player-white">
+          <span class="player-dot"></span>
+          <div class="player-meta">
+            <span class="player-role">Белые</span>
+            <b id="white-name">—</b>
+          </div>
+          <span class="off-pill">выброшено <b id="white-off">0</b></span>
+        </div>
+
+        <div class="center-status">
+          <span id="status-pill" class="status-pill">Подключение</span>
+          <span id="turn-label" class="turn-label">—</span>
+        </div>
+
+        <div class="player player-black" id="player-black">
+          <span class="off-pill">выброшено <b id="black-off">0</b></span>
+          <div class="player-meta">
+            <span class="player-role">Чёрные</span>
+            <b id="black-name">—</b>
+          </div>
+          <span class="player-dot"></span>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <canvas id="board-canvas" aria-label="Доска длинных нард"></canvas>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="board-legend">
+        <span>Дом белых 1–6</span>
+        <span>Голова 1 / 24</span>
+        <span>Дом чёрных 19–24</span>
+      </div>
+
+      <div class="controls">
+        <div class="dice-wrap">
+          <div id="dice" class="dice" aria-label="Выпавшие кубики"></div>
+          <div class="dice-caption" id="dice-caption">Бросок ещё не сделан</div>
+        </div>
+        <button id="roll" class="primary" type="button" disabled>Бросить кубики</button>
+      </div>
+
+      <p id="hint" class="hint" aria-live="polite">
+        Откройте игру по приглашению или подключитесь к партии.
+      </p>
+      <div id="move-actions" class="move-actions"></div>
+    </section>
+
+    <details id="dev-panel" class="dev-panel">
+      <summary>Локальное подключение (dev)</summary>
+      <div class="dev-fields">
+        <label for="game-id">ID партии</label>
+        <input id="game-id" autocomplete="off" placeholder="id из /play">
+        <label for="user-id">Telegram ID</label>
+        <input id="user-id" inputmode="numeric" placeholder="101">
+        <label for="user-name">Имя</label>
+        <input id="user-name" placeholder="Игрок">
+        <div class="dev-actions">
+          <button id="connect" class="secondary" type="button">Подключиться</button>
+          <button id="dev-create" class="secondary" type="button">Создать dev-игру</button>
+        </div>
+        <p class="hint small">Работает только при <code>DEV_AUTH=1</code>.</p>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <span>Длинные нарды · один на один</span>
+      <span id="connection-dot" class="connection-dot" title="Соединение"></span>
+    </footer>
+  </main>
+
+  <script>
+    // В локальной отладке не тянем внешний Telegram-скрипт: он не нужен
+    // без Telegram и только создаёт лишнюю сетевую ошибку в консоли.
+    (function () {
+      var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var dev = new URLSearchParams(location.search).has("user_id");
+      if (!local && !dev) {
+        document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+      }
+    })();
+  </script>
+  <script src="/static/board.js"></script>
+</body>
+</html>
